@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BrewBloom Cafe | Customer Registration Demo</title>
+<style>
+:root{--green:#17372c;--green2:#24503f;--cream:#f7efdc;--gold:#e9c982;--ink:#203129;--muted:#647269;--line:#d5ddd6;--err:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;padding:24px 14px;color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(circle at top,#f7efdc,#e8eee8 70%);min-height:100vh}
+main{max-width:540px;margin:0 auto;background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 18px 50px #15271b24}
+header{background:linear-gradient(150deg,var(--green),#0e251d);color:#fff;text-align:center;padding:30px 22px 26px}
+.logo{display:inline-grid;place-items:center;width:68px;height:68px;border-radius:50%;background:#ffffff14;font-size:34px}
+h1{margin:10px 0 0;font:700 30px/1.2 Georgia,serif}header p{margin:4px 0 0;color:#e4d8bb}
+.offer{margin-top:18px;border:1.5px dashed var(--gold);border-radius:14px;padding:10px;color:var(--gold)}
+.offer b{display:block;font-size:28px}
+form{padding:8px 22px 24px}
+fieldset{border:0;padding:0;margin:22px 0 0}
+legend{font:700 19px Georgia,serif;padding:0;margin-bottom:4px}
+label,.lbl{display:block;font-weight:650;font-size:14px;margin:14px 0 6px}
+.opt{font-weight:400;color:var(--muted)}
+input,textarea{width:100%;padding:13px;border:1px solid var(--line);border-radius:12px;font:inherit;font-size:16px;color:inherit;background:#fbfcfb}
+textarea{min-height:84px;resize:vertical}
+input:focus,textarea:focus{outline:3px solid #e9c98288;border-color:var(--green)}
+[aria-invalid=true]{border-color:var(--err);background:#fff7f6}
+.error{color:var(--err);font-size:13px;margin:4px 0 0;min-height:0}
+.phone{display:flex;gap:8px}.phone span{display:grid;place-items:center;padding:0 13px;border:1px solid var(--line);border-radius:12px;background:var(--cream);font-weight:650}
+.stars{display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:2px}
+.stars input{position:absolute;opacity:0;width:1px;height:1px}
+.stars label{margin:0;font-size:38px;line-height:1.1;color:#cfd6d0;cursor:pointer;padding:0 3px}
+.stars input:checked~label,.stars label:hover,.stars label:hover~label{color:#d99a1e}
+.stars input:focus-visible+label{outline:3px solid var(--gold);border-radius:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 13px;font:inherit;font-size:13px;color:inherit;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin-top:20px}.check input{width:18px;height:18px;margin-top:2px;accent-color:var(--green);flex:none}
+.primary{width:100%;border:0;border-radius:14px;padding:15px;margin-top:20px;background:var(--green);color:#fff;font:750 16px system-ui,sans-serif;cursor:pointer}
+.primary:hover{background:var(--green2)}
+.notice{background:var(--cream);padding:11px 13px;border-radius:12px;margin-top:16px;font-size:12px;color:#5b5137}
+#success{text-align:center;padding:30px 24px}
+.coupon{border:2px dashed #7b9a7d;border-radius:16px;background:#f3f7f0;padding:18px;margin:18px 0}
+.coupon strong{display:block;font-size:32px;color:#23613e}
+.code{font:700 20px ui-monospace,monospace;letter-spacing:2px}
+footer{text-align:center;padding:0 22px 20px;color:#78837b;font-size:11px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="logo" aria-hidden="true">☕</div>
+  <h1>BrewBloom Cafe</h1>
+  <p>Good coffee. Good moments.</p>
+  <div class="offer"><b>10% OFF</b>Register for your welcome offer</div>
+</header>
+
+<form id="registration" novalidate>
+  <fieldset>
+    <legend>Your details</legend>
+    <label for="name">Full name</label>
+    <input id="name" autocomplete="name" required placeholder="Enter your name">
+    <label for="mobile">Mobile number</label>
+    <div class="phone"><span>+91</span><input id="mobile" type="tel" inputmode="numeric" autocomplete="tel-national" pattern="[6-9][0-9]{9}" maxlength="10" required placeholder="10-digit number"></div>
+    <label for="email">Email address</label>
+    <input id="email" type="email" autocomplete="email" required placeholder="you@example.com">
+    <label for="dob">Date of birth</label>
+    <input id="dob" type="date" min="1900-01-01" required>
+    <label for="address">Address <span class="opt">(optional)</span></label>
+    <textarea id="address" autocomplete="street-address" placeholder="Area, city"></textarea>
+    <label for="instagram">Instagram username <span class="opt">(optional)</span></label>
+    <input id="instagram" placeholder="@yourname" autocapitalize="none">
+  </fieldset>
+
+  <fieldset>
+    <legend>Rate your visit <span class="opt" style="font:400 14px system-ui">(optional)</span></legend>
+    <small class="opt">Your discount does not depend on your rating or review.</small>
+    <div class="stars" role="radiogroup" aria-label="Rating">
+      <input type="radio" name="rating" id="s5" value="5"><label for="s5" title="5 stars">★</label>
+      <input type="radio" name="rating" id="s4" value="4"><label for="s4" title="4 stars">★</label>
+      <input type="radio" name="rating" id="s3" value="3"><label for="s3" title="3 stars">★</label>
+      <input type="radio" name="rating" id="s2" value="2"><label for="s2" title="2 stars">★</label>
+      <input type="radio" name="rating" id="s1" value="1"><label for="s1" title="1 star">★</label>
+    </div>
+    <span class="lbl">Select what matches your visit</span>
+    <div class="chips">
+      <button type="button" aria-pressed="false">The cafe ambience is good.</button>
+      <button type="button" aria-pressed="false">The food is very tasty.</button>
+      <button type="button" aria-pressed="false">The staff is friendly and the service is good.</button>
+      <button type="button" aria-pressed="false">The drinks are delicious.</button>
+      <button type="button" aria-pressed="false">Something could be better.</button>
+    </div>
+    <label for="review">Your feedback <span class="opt">(optional)</span></label>
+    <textarea id="review" maxlength="300" placeholder="What did you like, and what can we improve?"></textarea>
+  </fieldset>
+
+  <label class="check"><input type="checkbox" id="consent"><span>Send me cafe offers and birthday/festival messages on WhatsApp. Optional, and you can opt out anytime.</span></label>
+  <button class="primary" type="submit">Register &amp; get 10% OFF</button>
+  <div class="notice"><b>Demo only:</b> nothing you enter is uploaded or saved. Please do not use real personal information.</div>
+</form>
+
+<section id="success" hidden tabindex="-1">
+  <div style="font-size:44px" aria-hidden="true">🎉</div>
+  <h2 id="welcome"></h2>
+  <p>Registration demo complete.</p>
+  <div class="coupon"><strong>10% OFF</strong><span class="code">WELCOME10</span><br><small>Sample coupon, not valid for a real purchase</small></div>
+  <button type="button" class="primary" id="copy">Copy code</button>
+  <p style="margin:22px 0 0">Visited us? Share your honest experience on Google.</p>
+  <a class="primary" id="google" target="_blank" rel="noopener" hidden style="display:block;text-decoration:none">Write a Google review</a>
+  <p class="opt" id="google-missing">Google review link not added yet.</p>
+  <button type="button" class="primary" onclick="location.reload()" style="background:#fff;color:var(--green);border:1px solid var(--green);margin-top:10px">Try again</button>
+</section>
+<footer>BrewBloom Cafe · Demo registration page</footer>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+// Paste the cafe's Google review link between the quotes
+const GOOGLE_REVIEW_LINK = '';
+if(GOOGLE_REVIEW_LINK){ $('google').href = GOOGLE_REVIEW_LINK; $('google').hidden = false; $('google-missing').hidden = true; }
+const form = $('registration');
+const now = new Date();
+$('dob').max = new Date(now - now.getTimezoneOffset()*60000).toISOString().slice(0,10);
+
+const messages = {name:'Please enter your name.', mobile:'Enter a valid 10-digit mobile number.', email:'Enter a valid email address.', dob:'Enter a valid date of birth.'};
+
+function check(id){
+  const el = $(id);
+  const ok = el.checkValidity() && el.value.trim() !== '';
+  let msg = $(id+'-error');
+  if(!msg){
+    msg = document.createElement('p');
+    msg.id = id+'-error'; msg.className = 'error';
+    (el.closest('.phone') || el).after(msg);
+    el.setAttribute('aria-describedby', msg.id);
+  }
+  msg.textContent = ok ? '' : messages[id];
+  el.setAttribute('aria-invalid', String(!ok));
+  return ok;
+}
+
+Object.keys(messages).forEach(id => {
+  $(id).addEventListener('blur', () => check(id));
+  $(id).addEventListener('input', () => { if($(id).getAttribute('aria-invalid') === 'true') check(id); });
+});
+$('mobile').addEventListener('input', e => e.target.value = e.target.value.replace(/\D/g,''));
+
+document.querySelectorAll('.chips button').forEach(b =>
+  b.addEventListener('click', () => b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'))));
+
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const bad = Object.keys(messages).filter(id => !check(id));
+  if(bad.length){ $(bad[0]).focus(); return; }
+  $('welcome').textContent = 'Welcome, ' + $('name').value.trim() + '!';
+  form.hidden = true;
+  $('success').hidden = false;
+  $('success').focus();
+});
+
+$('copy').addEventListener('click', async e => {
+  try { await navigator.clipboard.writeText('WELCOME10'); e.target.textContent = 'Copied ✓'; }
+  catch { e.target.textContent = 'Copy not available. Code: WELCOME10'; }
+});
+</script>
+</body>
+</html>
